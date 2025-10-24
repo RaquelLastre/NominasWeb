@@ -1,0 +1,21 @@
+
+create database company_db;
+use company_db;
+
+
+create table empleados (
+    dni varchar(15) primary key,
+    nombre varchar(100),
+    sexo char(1),
+    categoria int,
+    anos int
+);
+
+create table nominas (
+    dni varchar(15) primary key,
+    salario double,
+    foreign key (dni) references empleados(dni)
+);
+
+insert into empleados (nombre, dni, sexo, categoria, anos) values ("James Cosling", "32000032G", 'M', 4, 7);
+insert into empleados (nombre, dni, sexo, categoria, anos) values ("Ada Lovelace", "32000031R", 'F', 1, 4);
